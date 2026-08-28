@@ -1,5 +1,14 @@
 # RF-001: Cadastro de clientes dos PETs
 
+**Versão:** 12.2  
+**Laboratório de Inovação -** Prof. Edilberto Silva — 2026  
+**Formato:** Markdown (será corrigido automaticamente)  
+**Valor Total da Entrega:** 100%  
+**Data de Entrega:** [Data]  
+**Grupo:** Grupo 1 - Petshop
+**Integrantes:** isabela61850856@edu.df.senac.br; mateus62355366@edu.df.senac.br; joao60732706@edu.df.senac.br.
+[isabela rezende, João Paulo Arruda, Mateus Alcantra]  
+
 **ID:** RF-001  
 **Título:** Criar novo registro de cliente no sistema e seu(s) respectivos PETs  
 **Tipo:** Requisito Funcional  
@@ -10,18 +19,17 @@
 **Última Atualização:** 27/08/2026  
 
 **Breve Descrição:**  
-O sistema deve permitir que recepcionistas cadastrem novos clientes com dados básicos (nome, email, CPF, telefone, data de nascimento) e dados do(s) PETs para manter registro atualizado.
+O sistema deve permitir que recepcionistas cadastrem novos clientes com dados básicos (nome, email, CPF, telefone, data de nascimento) e dados do(s) PETs (idade, nome, peso, raça) para manter registro atualizado.
 ```
 
 ## Descrição Detalhada
 
 **Por que este requisito existe?**  
-O sistema precisa gerenciar informações de hóspedes para:
+O sistema precisa gerenciar informações de clientes e PETs para:
 - Manter histórico de clientes
 - Personalizar atendimento
 - Gerar relatórios de ocupação
 - Facilitar check-in/check-out
-- Cumprir regulamentações de hospedagem
 
 **Contexto do Negócio:**  
 Hotel precisa registrar dados de todos os hóspedes que chegam, coletando informações essenciais para contato e identificação.
@@ -51,17 +59,19 @@ Hotel precisa registrar dados de todos os hóspedes que chegam, coletando inform
 - **Permissões:**
   - ✅ Todas operações
 ```
-## UC-001: Realizar Cadastro de Hóspede
+## UC-001: Realizar Cadastro de cliente/PETs
 
 ### Pré-Condições
 - ✅ Recepcionista autenticado no sistema
 - ✅ Dados de conexão disponíveis
 - ✅ Banco de dados funcionando
+- ✅ O cliente ou tutor deve existir no cadastro.
 
 ### Pós-Condições (Sucesso)
 - ✅ Hóspede registrado com ID único
 - ✅ Confirmação enviada por email
 - ✅ Histórico de cadastro registrado
+- ✅O cadastro fica disponível para consulta e agendamento de serviços.
 
 ### Pós-Condições (Falha)
 - ✅ Mensagem de erro exibida
@@ -69,7 +79,7 @@ Hotel precisa registrar dados de todos os hóspedes que chegam, coletando inform
 - ✅ Tentativa registrada em log
 
 ### Fluxo Principal
-1. Recepcionista clica em "Novo Hóspede"
+1. Recepcionista clica em "Novo cliente ou PET"
 2. Sistema exibe formulário vazio
 3. Recepcionista preenche nome
 4. Sistema valida formato do nome
@@ -79,7 +89,7 @@ Hotel precisa registrar dados de todos os hóspedes que chegam, coletando inform
 8. Sistema valida todos os campos
 9. Sistema salva no banco de dados
 10. Sistema exibe mensagem de sucesso
-11. Recepcionista vê novo hóspede na lista
+11. Recepcionista vê novo cliente na lista
 
 ### Fluxo Alternativo A1: Email já cadastrado
 6a.1. Sistema detecta email duplicado
@@ -109,18 +119,12 @@ Hotel precisa registrar dados de todos os hóspedes que chegam, coletando inform
 **RNF-06:** WCAG 2.1 (acessibilidade)
 ```
 
-**CRITÉRIOS DE ACEITE PARA 10/10:**
-- ✅ Fluxo principal com 8+ passos
-- ✅ Mínimo 3 fluxos alternativos
-- ✅ Mínimo 6 Regras de Negócio
-- ✅ Mínimo 6 Requisitos Não-Funcionais
-
 ### Mockup/Descrição das Telas
 
 **Tela 1: Formulário Vazio (Estado Inicial)**
 ```
 ┌─────────────────────────────────────┐
-│  Cadastro de Hóspede                │
+│  Cadastro de cliente                │
 ├─────────────────────────────────────┤
 │                                     │
 │ Nome: [________________]             │
@@ -134,10 +138,28 @@ Hotel precisa registrar dados de todos os hóspedes que chegam, coletando inform
 └─────────────────────────────────────┘
 ```
 
-**Tela 2: Formulário Preenchido (Validação Visual)**
+**Tela 2: Formulário do PET**
 ```
 ┌─────────────────────────────────────┐
-│  Cadastro de Hóspede                │
+│  Cadastro de PETs                   │
+├─────────────────────────────────────┤
+│                                     │
+│ Nome: [________________]             │
+│                                     │
+│ raça: [________________]            │
+│                                     │
+│ idade: [________________]
+
+ peso: [________________]               │
+│                                     │
+│ [ SALVAR ]  [ CANCELAR ]            │
+│                                     │
+└─────────────────────────────────────┘
+```
+**Tela 3: Formulário Preenchido (Validação Visual)**
+```
+┌─────────────────────────────────────┐
+│  Cadastro de cliente                │
 ├─────────────────────────────────────┤
 │                                     │
 │ Nome: [João Silva            ] ✅   │
@@ -154,7 +176,7 @@ Hotel precisa registrar dados de todos os hóspedes que chegam, coletando inform
 **Tela 3: Carregando (Processando)**
 ```
 ┌─────────────────────────────────────┐
-│  Cadastro de Hóspede                │
+│  Cadastro de cliente                │
 ├─────────────────────────────────────┤
 │                                     │
 │  Salvando dados...                  │
@@ -168,7 +190,7 @@ Hotel precisa registrar dados de todos os hóspedes que chegam, coletando inform
 **Tela 4: Erro de Validação**
 ```
 ┌─────────────────────────────────────┐
-│  Cadastro de Hóspede                │
+│  Cadastro de cliente                │
 ├─────────────────────────────────────┤
 │                                     │
 │ ⚠️ Email já cadastrado no sistema   │
@@ -197,13 +219,14 @@ Hotel precisa registrar dados de todos os hóspedes que chegam, coletando inform
        ▼
 ┌──────────────────┐
 │ API REST Backend │ (Express.js)
-│ POST /hóspedes   │
+│ POST /clientes   │
 └──────┬───────────┘
        │ Validações
        ▼
 ┌──────────────────┐
 │  PostgreSQL BD   │ (ACID Transactions)
-│  Tabela: hospedes│
+│  Tabela: cliente 
+  ou PETs
 └──────────────────┘
 ```
 
