@@ -16,7 +16,7 @@
 **Complexidade:** MÉDIA (estimado 5 story points)  
 **Status:** EM DESENVOLVIMENTO  
 **Data de Criação:** 27/08/2026  
-**Última Atualização:** 27/08/2026  
+**Última Atualização:** 28/08/2026  
 
 **Breve Descrição:**  
 O sistema deve permitir que recepcionistas cadastrem novos clientes com dados básicos (nome, email, CPF, telefone, data de nascimento) e dados do(s) PETs (idade, nome, peso, raça) para manter registro atualizado.
@@ -32,17 +32,17 @@ O sistema precisa gerenciar informações de clientes e PETs para:
 - Facilitar check-in/check-out
 
 **Contexto do Negócio:**  
-Hotel precisa registrar dados de todos os hóspedes que chegam, coletando informações essenciais para contato e identificação.
+site precisa registrar dados de todos os clientes e PETs que chegam, coletando informações essenciais para contato e identificação.
 
 ---
 
 ## Atores do Sistema
 
 ### 1. RECEPCIONISTA (Ator Principal)
-- **Papel:** Cadastrar novo hóspede
+- **Papel:** Cadastrar novo cliente ou PETs
 - **Responsabilidade:** Inserir dados corretos, validar informações
 - **Permissões:** 
-  - ✅ CREATE (criar novo hóspede)
+  - ✅ CREATE (criar novo PETs)
   - ✅ READ (visualizar dados)
   - ❌ UPDATE (não pode editar dados de outros)
   - ❌ DELETE (não pode deletar)
